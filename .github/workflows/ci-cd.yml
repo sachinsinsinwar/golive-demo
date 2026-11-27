@@ -1,0 +1,106 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+
+  build:
+    name: Build, scan, push
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Image name
+        id: meta
+        run: |
+          repo="$(echo "ghcr.io/${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')"
+          echo "image=${repo}:${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "time=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: Build image
+        run: |
+          docker build ./app \
+            --tag "${{ steps.meta.outputs.image }}" \
+            --build-arg APP_VERSION="${GITHUB_SHA}" \
+            --build-arg BUILD_TIME="${{ steps.meta.outputs.time }}"
+
+      - name: Security scan (fails on fixable CRITICAL issues)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --exit-code 1 --severity CRITICAL --ignore-unfixed --no-progress \
+            "${{ steps.meta.outputs.image }}"
+
+      - name: Push to GitHub Container Registry
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "${{ steps.meta.outputs.image }}"
+
+  deploy:
+    name: Deploy to server
+    needs: build
+    # Turn on by setting the repository variable DEPLOY_ENABLED=true.
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      IMAGE: ${{ needs.build.outputs.image }}
+      SSH_TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH
+        run: |
+          install -d -m 700 ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Copy deploy files
+        run: |
+          tar czf - docker-compose.yml deploy scripts \
+            | ssh "$SSH_TARGET" 'tar xzf - -C /opt/golive'
+
+      - name: Pull and start new version (auto-rollback on failure)
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" \
+            | ssh "$SSH_TARGET" "docker login ghcr.io -u '${{ github.actor }}' --password-stdin"
+          ssh "$SSH_TARGET" "cd /opt/golive && bash scripts/deploy.sh '$IMAGE'; status=\$?; docker logout ghcr.io > /dev/null; exit \$status"
+
+      - name: Check the public site
+        run: |
+          for i in $(seq 1 10); do
+            if curl -fsS "https://${{ vars.DOMAIN }}/health"; then exit 0; fi
+            sleep 5
+          done
+          echo "Site is not reachable over HTTPS" >&2
+          exit 1

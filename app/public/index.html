@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go-Live Demo · Live status</title>
+  <meta name="description" content="Live demo of a production deployment: Docker, HTTPS, CI/CD, backups and monitoring.">
+  <style>
+    :root {
+      --bg: #f6f7f9; --card: #ffffff; --text: #16181d; --muted: #5f6673;
+      --line: #e3e6eb; --ok: #12805c; --ok-bg: #e5f5ee; --bad: #b42318; --bad-bg: #fdecea;
+      --accent: #2d5bd7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115; --card: #171a21; --text: #e8eaee; --muted: #9aa1ad;
+        --line: #272b34; --ok: #4cc38a; --ok-bg: #12261d; --bad: #f97066; --bad-bg: #2d1513;
+        --accent: #7c9cff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; margin-bottom: 18px;
+      background: var(--line); color: var(--muted);
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.bad { background: var(--bad-bg); color: var(--bad); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .badge.ok .dot { animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { opacity: 0.35; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .value { font-size: 1.25rem; font-weight: 650; margin-top: 4px; font-variant-numeric: tabular-nums; word-break: break-all; }
+    h2 { font-size: 1.1rem; margin: 40px 0 12px; }
+    ul.stack { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    ul.stack li {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 12px 14px; display: flex; gap: 12px;
+    }
+    ul.stack b { min-width: 120px; }
+    ul.stack span { color: var(--muted); }
+    footer { margin-top: 40px; color: var(--muted); font-size: 0.9rem; }
+    a { color: var(--accent); }
+    @media (max-width: 520px) { ul.stack li { flex-direction: column; gap: 2px; } }
+  </style>
+</head>
+<body>
+<main>
+  <div id="badge" class="badge"><span class="dot"></span><span id="badge-text">Checking…</span></div>
+  <h1>Go-Live Demo</h1>
+  <p class="sub">This page is served from a live production setup. Every number below is real and updates on refresh.</p>
+
+  <div class="grid">
+    <div class="tile"><div class="label">Version</div><div class="value" id="version">–</div></div>
+    <div class="tile"><div class="label">Deployed</div><div class="value" id="built">–</div></div>
+    <div class="tile"><div class="label">Uptime</div><div class="value" id="uptime">–</div></div>
+    <div class="tile"><div class="label">Database</div><div class="value" id="db">–</div></div>
+    <div class="tile"><div class="label">Visits</div><div class="value" id="visits">–</div></div>
+  </div>
+
+  <h2>What's running behind this page</h2>
+  <ul class="stack">
+    <li><b>Docker</b><span>App and database run in containers. The same setup works on any server.</span></li>
+    <li><b>HTTPS</b><span>Free SSL certificate, renewed automatically. Security headers on every response.</span></li>
+    <li><b>CI/CD</b><span>Every code push is tested, security-scanned, built and deployed automatically.</span></li>
+    <li><b>Safe deploys</b><span>A health check runs after each deploy. If it fails, the old version comes back by itself.</span></li>
+    <li><b>Backups</b><span>The database is backed up every day, and old backups are cleaned up automatically.</span></li>
+    <li><b>Monitoring</b><span>The site is checked on a schedule, with an alert if it goes down.</span></li>
+    <li><b>Hardened server</b><span>Firewall, SSH keys only, no root login, fail2ban and automatic security updates.</span></li>
+  </ul>
+
+  <footer>Want your app live like this? Fixed price, delivered in 3–5 days.</footer>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>
