@@ -3,24 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Go-Live · Your app, live and safe</title>
-  <meta name="description" content="A live deployment rail. Every stage is real, and the heartbeat is measured in your browser.">
+  <title>Sachin Singh · Security &amp; DevSecOps</title>
+  <meta name="description" content="Web and API security testing, AWS and Cloudflare hardening, and safe deployments. Fixed prices, written reports, before/after proof.">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <header class="top">
-  <span class="logo">go<span class="slash">/</span>live</span>
+  <span class="logo">sachin<span class="slash">/</span>secure</span>
   <span id="pill" class="pill" role="status">connecting…</span>
 </header>
 
 <main>
   <section class="hero">
-    <p class="eyebrow">Deployment, done properly</p>
-    <h1>Push code. <span class="hi">Watch it go live.</span></h1>
-    <p class="lead">Every push is tested, scanned and shipped. A bad release rolls back by itself. This page runs on that exact setup.</p>
+    <p class="eyebrow">Security &amp; DevSecOps · Bengaluru</p>
+    <h1>Find the holes before attackers do. <span class="hi">Then ship safely.</span></h1>
+    <p class="lead">I test web apps and APIs, lock down AWS and Cloudflare, and set up deployments that roll back on their own. Fixed prices, written reports, and before/after proof for every fix.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:sachinsinsinwar8@gmail.com?subject=Security%20quote">Get a fixed-price quote</a>
+      <a class="btn ghost" href="https://github.com/sachinsinsinwar">See my work on GitHub</a>
+    </div>
+  </section>
+
+  <section class="services" aria-label="Services">
+    <article class="service featured">
+      <span class="tag">Most requested</span>
+      <h3>Web &amp; API Security Test</h3>
+      <p>OWASP Top 10 testing with Burp Suite and ZAP: login, access control, sessions, input handling and APIs. You get a clear report, fixes, and a free re-test.</p>
+      <span class="price">from ₹25,000</span>
+    </article>
+    <article class="service">
+      <h3>AWS Security Review</h3>
+      <p>IAM least privilege, CloudTrail, GuardDuty, secrets out of code, encryption, and a real backup restore test.</p>
+      <span class="price">from ₹20,000</span>
+    </article>
+    <article class="service">
+      <h3>Cloudflare Lockdown</h3>
+      <p>WAF, rate limiting, and origin protection, so nobody can bypass Cloudflare and hit your server directly.</p>
+      <span class="price">from ₹10,000</span>
+    </article>
+    <article class="service">
+      <h3>Go-Live Deployment</h3>
+      <p>Docker, CI/CD with security scans, HTTPS, daily backups and auto-rollback. This site runs on it.</p>
+      <span class="price">from ₹15,000</span>
+    </article>
+    <article class="service">
+      <h3>Monthly Security Care</h3>
+      <p>Monthly scans, alert review, updates and access review, so security doesn't slip after launch.</p>
+      <span class="price">from ₹10,000 / month</span>
+    </article>
+  </section>
+
+  <section class="proof">
+    <h2>Real findings, not theory</h2>
+    <div class="proof-grid">
+      <div class="finding">
+        <span class="sev crit">Critical</span>
+        <h3>Origin server reachable directly</h3>
+        <p>Attackers could skip the WAF, mTLS and geo-blocking by hitting the server IP. Found, fixed and re-verified across every production hostname.</p>
+      </div>
+      <div class="finding">
+        <span class="sev high">High</span>
+        <h3>No rate limit on login</h3>
+        <p>Passwords could be guessed without limit. Closed and proven with before/after evidence.</p>
+      </div>
+      <div class="finding">
+        <span class="sev crit">Critical</span>
+        <h3>CVE in a container image</h3>
+        <p>My pipeline blocked a critical vulnerability before it reached production. The fix shipped the same day.</p>
+      </div>
+    </div>
+    <ul class="projects">
+      <li><a href="https://github.com/sachinsinsinwar/headerhawk">HeaderHawk</a><span>my open-source security header scanner, published on PyPI</span></li>
+      <li><a href="https://github.com/sachinsinsinwar/cloud-native-ecommerce">SecureOps pipeline</a><span>signed images, SBOMs, and a cluster that refuses unsigned code</span></li>
+      <li><a href="https://github.com/sachinsinsinwar/aws-secure-vpc-terraform">AWS Secure VPC</a><span>Terraform, private subnets, GuardDuty and CloudTrail</span></li>
+      <li><a href="https://github.com/sachinsinsinwar/golive-demo">Go-Live stack</a><span>the setup running this page</span></li>
+    </ul>
   </section>
 
   <section class="card rail-card" aria-label="Deployment pipeline">
+    <div class="card-head">
+      <h2>This site is the demo</h2>
+      <span class="muted">every release goes through these gates</span>
+    </div>
     <div class="rail-wrap">
       <ol class="rail" id="rail">
         <li><span class="node"></span><b>Commit</b><small>git push</small></li>
@@ -31,12 +95,11 @@
       </ol>
       <div class="courier" id="courier" aria-hidden="true"></div>
     </div>
-    <p class="note">The loop above is a visual of the pipeline. The numbers below are real.</p>
   </section>
 
   <section class="card">
     <div class="card-head">
-      <h2>Heartbeat</h2>
+      <h2>Live heartbeat</h2>
       <span class="muted" id="hb-note">measured from your browser, every 15 s</span>
     </div>
     <svg id="spark" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Response time history"></svg>
@@ -56,33 +119,27 @@
     <div class="fact"><span class="label">Visits</span><span class="num" id="visits">–</span></div>
   </section>
 
-  <section class="features">
-    <article class="feature">
-      <h3>Rolls back on its own</h3>
-      <p>If the health check fails after a deploy, the previous version comes back automatically. No 3 AM fire drill.</p>
-    </article>
-    <article class="feature">
-      <h3>Backups you can restore</h3>
-      <p>The database is backed up every day, old copies are cleaned up, and a restore is one command.</p>
-    </article>
-    <article class="feature">
-      <h3>Locked-down server</h3>
-      <p>Firewall on, SSH keys only, no root login, and security updates applied automatically.</p>
-    </article>
-    <article class="feature">
-      <h3>HTTPS that renews itself</h3>
-      <p>Free certificates are issued and renewed without anyone touching them. Security headers on every response.</p>
-    </article>
+  <section class="steps">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Free 15-minute call.</b> You tell me what you have, and I tell you what's worth testing.</li>
+      <li><b>Written scope and permission.</b> Nothing is tested until you approve it in writing.</li>
+      <li><b>Test and fix.</b> Clear findings, ranked by risk, with exact fixes.</li>
+      <li><b>Report and re-test.</b> Proof that each issue is really closed.</li>
+    </ol>
   </section>
 
   <section class="cta">
-    <h2>Your app, live in 3–5 days.</h2>
-    <p>Fixed price. You keep full ownership of your code and your server.</p>
-    <p class="muted">Ask for a quote with your project details.</p>
+    <h2>Launching soon, or selling to bigger clients?</h2>
+    <p>Get a security report you can show them.</p>
+    <a class="btn" href="mailto:sachinsinsinwar8@gmail.com?subject=Security%20quote">Email me for a quote</a>
   </section>
 </main>
 
-<footer class="foot">Built with Docker, Caddy, PostgreSQL and GitHub Actions.</footer>
+<footer class="foot">
+  Sachin Singh · IT Security &amp; DevSecOps Engineer ·
+  <a href="https://github.com/sachinsinsinwar">GitHub</a>
+</footer>
 
 <script src="/app.js" defer></script>
 </body>

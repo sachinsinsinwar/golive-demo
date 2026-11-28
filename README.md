@@ -4,7 +4,9 @@ A production-ready way to put a web app live on a single cloud server: **Docker,
 
 The app in this repo is a small Node.js + PostgreSQL status page. The app itself is a placeholder. The point is everything around it, which works the same way for any Node, Python, PHP or static app.
 
-**Live demo:** `https://<your-domain>`
+**Live demo:** https://demo.sachininfo.xyz
+
+> Built by **Sachin Singh**, IT Security & DevSecOps Engineer. I offer web/API security testing (VAPT), AWS and Cloudflare hardening, and deployments like this one at fixed prices. See the services on the live site.
 
 ## How it works
 
