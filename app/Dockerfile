@@ -6,6 +6,7 @@ RUN npm install --omit=dev --no-audit --no-fund
 
 # ---- runtime ----
 FROM node:24-alpine
+LABEL org.opencontainers.image.source="https://github.com/sachinsinsinwar/golive-demo"
 ENV NODE_ENV=production
 WORKDIR /app
 

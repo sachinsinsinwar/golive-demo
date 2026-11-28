@@ -42,7 +42,7 @@ jobs:
       - name: Image name
         id: meta
         run: |
-          repo="$(echo "ghcr.io/${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')"
+          repo="$(echo "ghcr.io/${GITHUB_REPOSITORY_OWNER}/golive-app" | tr '[:upper:]' '[:lower:]')"
           echo "image=${repo}:${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
           echo "time=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
@@ -69,6 +69,9 @@ jobs:
     name: Deploy to server
     needs: build
     # Turn on by setting the repository variable DEPLOY_ENABLED=true.
+    # Keep it OFF for demo.sachininfo.xyz: that server is shared, and this
+    # job would start its own Caddy on ports 80/443. Deploy there by hand:
+    #   cd /opt/golive && git pull && docker compose build app && docker compose up -d --no-deps app
     if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: production
